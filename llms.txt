@@ -1,0 +1,27 @@
+# Medicare Hospital, Brusubi, The Gambia
+
+> Medicare is a family hospital at Brusubi Turntable, near Brusubi Market, just after the roundabout, in Kombo North, West Coast Region, The Gambia. It is open 24 hours, 7 days, with a 24-hour emergency team and a land ambulance. Main and emergency line: +220 793 3344.
+
+Medicare began in 2013 as a busy gynaecological clinic, a family initiative of its founder Mrs. Annmary Shallop, aided by the late Dr Ulric O. E. Jones, and grew into an inpatient hospital with a multidisciplinary team. The founder has run Stop Step Pharmacy since 1998; MEDILAB Diagnostic Centre is part of the same family. Motto: "We treat but God heals."
+
+## Key facts
+- Name: Medicare (also known as Medicare Hospital, Medicare Clinic, Medicare Gambia)
+- Address: Brusubi Turntable, near Brusubi Market, just after the roundabout, Brusubi, Kombo North, West Coast Region, The Gambia
+- Phone and WhatsApp: +220 793 3344
+- Hours: open 24 hours, 7 days; emergency at any hour; general consultation walk-in or by appointment
+- Founded: 2013
+- Patients: from across The Gambia and abroad
+
+## Services
+- 24-hour emergency care and a land ambulance; liaison with partners for air evacuation abroad
+- Maternity: antenatal care, labour and delivery ward, postnatal care
+- Women's health: gynaecology; cervical cancer screening (smear, colposcopy, cone biopsy, LEEP)
+- Paediatrics and immunization
+- Internal medicine; cardiology with ECG
+- Minor and major general surgery; inpatient wards
+- Diagnostic laboratory; X-ray and radiology; 4D colour ultrasound
+- HIV and STD voluntary counselling and testing
+
+## Pages
+- [Home](https://mhamadsalman.github.io/medicare-hospital/): services, emergency information, the hospital's story, how to book, opening hours, directions
+- [Questions and answers](https://mhamadsalman.github.io/medicare-hospital/#faqT): ten plain answers about location, emergency, maternity, appointments, ambulance, tests, screening, children, surgery and the founder
