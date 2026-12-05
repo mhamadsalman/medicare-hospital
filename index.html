@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1205d">
+<meta name="build" content="1205e">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medicare Hospital Brusubi, The Gambia · Open 24/7 · Emergency, maternity and surgery</title>
@@ -1075,10 +1075,10 @@ a.fam-pill.fam-link{text-decoration:none}a.fam-pill.fam-link:hover{border-color:
  <div class="panel" id="panel"></div>
 </div>
 
-<script src="js/afscroll.js?v=1205d"></script>
-<script src="js/smart-sound.js?v=1205d"></script>
-<script src="js/sound-unlock.js?v=1205d"></script>
-<script src="js/haptics.js?v=1205d"></script>
+<script src="js/afscroll.js?v=1205e"></script>
+<script src="js/smart-sound.js?v=1205e"></script>
+<script src="js/sound-unlock.js?v=1205e"></script>
+<script src="js/haptics.js?v=1205e"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -1163,10 +1163,12 @@ const SND=(()=>{
  const KN=new WeakMap();const knock=c=>{let b=KN.get(c);if(!b){const n=Math.round(c.sampleRate*.15);b=c.createBuffer(1,n,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;KN.set(c,b);}return b;};
  /* heartbeat B (his pick 12-05, «every 2 second»): snd/heartbeat.mp3, one lub-dub (S1 at 25 ms, S2 0.30 s later), mid-range presence so phone speakers hear it */
  const HBG=.76;let HBUF=null,HBP=null;
- const hbLoad=()=>HBP||(HBP=new Promise(res=>{try{const x=new XMLHttpRequest();x.open('GET','snd/heartbeat.mp3?v=1205d');x.responseType='arraybuffer';
+ const hbLoad=()=>HBP||(HBP=new Promise(res=>{try{const x=new XMLHttpRequest();x.open('GET','snd/heartbeat.mp3?v=1205e');x.responseType='arraybuffer';
   x.onload=()=>{if(!x.response||(x.status&&x.status!==200))return res(null);let dc=null;try{dc=OAC?new OAC(1,1,44100):null;}catch(e){}if(!dc)return res(null);
    const ok=b=>{HBUF=b;res(b);};try{const pr=dc.decodeAudioData(x.response,ok,()=>res(null));if(pr&&pr.catch)pr.catch(()=>res(null));}catch(e){res(null);}};
   x.onerror=()=>res(null);x.send();}catch(e){res(null);}}));
+ /* the heartbeat file: fetched and decoded after the page has loaded (never with the first screen, never inside the first swipe) */
+ addEventListener('load',()=>setTimeout(hbLoad,1200),{once:true});
  const heart=(c,r,t,k=1)=>{if(!HBUF)return;const s=c.createBufferSource();s.buffer=HBUF;const g=c.createGain();g.gain.value=HBG*k;s.connect(g);g.connect(r.hIn);s.start(Math.max(c.currentTime,t-.025));};
  const blipAt=(c,r,t,f,amp)=>{const o=c.createOscillator();o.frequency.setValueAtTime(f*1.015,t);o.frequency.exponentialRampToValueAtTime(f,t+.025);const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.003);g.gain.exponentialRampToValueAtTime(.0004,t+.26);o.connect(g);out(c,r,g,1.1);o.start(t);o.stop(t+.3);};
  const bellAt=(c,r,t,f,amp,dur,ratio=3.5,idx=1.6)=>{const car=c.createOscillator(),mod=c.createOscillator(),mg=c.createGain(),g=c.createGain();car.frequency.value=f;mod.frequency.value=f*ratio;mg.gain.setValueAtTime(f*idx,t);mg.gain.exponentialRampToValueAtTime(f*.01,t+dur*.6);mod.connect(mg);mg.connect(car.frequency);
