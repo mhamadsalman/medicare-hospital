@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1205e">
+<meta name="build" content="1205f">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medicare Hospital Brusubi, The Gambia · Open 24/7 · Emergency, maternity and surgery</title>
@@ -752,7 +752,7 @@ a.fam-pill.fam-link{text-decoration:none}a.fam-pill.fam-link:hover{border-color:
    setTimeout(function(){h.classList.add('in');},90);[].forEach.call(document.querySelectorAll('#top .eyebrow.up,#top .hero-mid.up'),function(e){e.classList.add('in');});})();</script>
   <div class="rule" id="ecgRule" aria-hidden="true"></div>
   <div class="stats">
-   <figure class="fam rv" data-dir="up"><video autoplay muted loop playsinline preload="none" poster="img/hero-720.jpg" width="1080" height="1620" disablepictureinpicture aria-hidden="true"><source data-src="img/hero-720.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"></video></figure>
+   <figure class="fam rv" data-dir="up"><video autoplay muted loop playsinline preload="auto" poster="img/hero-720.jpg" width="1080" height="1620" disablepictureinpicture aria-hidden="true"><source src="img/hero-720.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"></video></figure>
    <div class="stat up" style="--d:.1s"><b><span class="roll" data-to="24">24</span><em>h</em></b><small>Open every day</small><p>Emergency care, with a land ambulance.</p><a class="sq" href="#emergency" aria-label="Emergency information"><svg><use href="#arr"/></svg></a></div>
    <div class="stat up" style="--d:.2s"><b><span class="roll" data-to="2013">2013</span></b><small>Founded as a women’s clinic</small><p>Now an inpatient hospital.</p><a class="sq" href="#story" aria-label="Our story"><svg><use href="#arr"/></svg></a></div>
    <p class="hero-txt up" style="--d:.3s"><u>A family initiative</u> of our founder, Mrs. Annmary Shallop, whose Stop Step Pharmacy has served since 1998.</p>
@@ -1075,10 +1075,10 @@ a.fam-pill.fam-link{text-decoration:none}a.fam-pill.fam-link:hover{border-color:
  <div class="panel" id="panel"></div>
 </div>
 
-<script src="js/afscroll.js?v=1205e"></script>
-<script src="js/smart-sound.js?v=1205e"></script>
-<script src="js/sound-unlock.js?v=1205e"></script>
-<script src="js/haptics.js?v=1205e"></script>
+<script src="js/afscroll.js?v=1205f"></script>
+<script src="js/smart-sound.js?v=1205f"></script>
+<script src="js/sound-unlock.js?v=1205f"></script>
+<script src="js/haptics.js?v=1205f"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -1163,7 +1163,7 @@ const SND=(()=>{
  const KN=new WeakMap();const knock=c=>{let b=KN.get(c);if(!b){const n=Math.round(c.sampleRate*.15);b=c.createBuffer(1,n,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;KN.set(c,b);}return b;};
  /* heartbeat B (his pick 12-05, «every 2 second»): snd/heartbeat.mp3, one lub-dub (S1 at 25 ms, S2 0.30 s later), mid-range presence so phone speakers hear it */
  const HBG=.76;let HBUF=null,HBP=null;
- const hbLoad=()=>HBP||(HBP=new Promise(res=>{try{const x=new XMLHttpRequest();x.open('GET','snd/heartbeat.mp3?v=1205e');x.responseType='arraybuffer';
+ const hbLoad=()=>HBP||(HBP=new Promise(res=>{try{const x=new XMLHttpRequest();x.open('GET','snd/heartbeat.mp3?v=1205f');x.responseType='arraybuffer';
   x.onload=()=>{if(!x.response||(x.status&&x.status!==200))return res(null);let dc=null;try{dc=OAC?new OAC(1,1,44100):null;}catch(e){}if(!dc)return res(null);
    const ok=b=>{HBUF=b;res(b);};try{const pr=dc.decodeAudioData(x.response,ok,()=>res(null));if(pr&&pr.catch)pr.catch(()=>res(null));}catch(e){res(null);}};
   x.onerror=()=>res(null);x.send();}catch(e){res(null);}}));
@@ -1553,9 +1553,6 @@ if('IntersectionObserver' in window){const oio=new IntersectionObserver(es=>es.f
 /* ?perf=1 : a tiny meter (build, frames per second, worst frame) - loaded only when asked for */
 if(/[?&]perf=1/.test(location.search)){const s=document.createElement('script'),b=document.querySelector('meta[name="build"]');s.src='js/perf.js'+(b?'?v='+b.content:'');document.head.appendChild(s);}
 }
-/* the hero film after the first screen: poster first, the film once the page has loaded */
-{const late=()=>document.querySelectorAll('source[data-src]').forEach(s=>{s.src=s.dataset.src;s.removeAttribute('data-src');const v=s.parentNode;v.load();const pl=v.play();pl&&pl.catch(()=>{});});
- document.readyState==='complete'?setTimeout(late,300):addEventListener('load',()=>setTimeout(late,300),{once:true});}
 /* a soft vibration on key taps (Android; iPhone has none): js/haptics.js, the same taps as the sounds, never on scroll */
 if(window.Haptics)Haptics.bind({cta:'.btn.cu,.callf,.wa',tap:'.btn,.dept,.ask,.num,.sq,.chips label,.gal-btns button,summary,.menu-btn,.nav a,.mnav a,.doc-b button,.x,.vrow,.inset,.totop,.more-btn,.er-pill,.brand',skip:'[type=submit]'});
 </script>
