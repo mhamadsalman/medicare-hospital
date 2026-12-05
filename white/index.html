@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1204w">
+<meta name="build" content="1204x">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medicare Hospital, Brusubi Turntable · Open 24 hours</title>
@@ -46,7 +46,7 @@ if(c.saveData||/2g/.test(c.effectiveType||''))d.classList.add('still');})();
 <!-- THE FIRST SWIPE (no intro screen): until the first touch ends the page holds the finger and follows it; on lift the sound
      unlocks (js/sound-unlock.js) and the page glides on. Stands aside for tools (window.__vt, #still). -->
 <script>window.__fsEngine='SND'</script>
-<script src="js/first-swipe-unlock.js?v=1204w"></script>
+<script src="js/first-swipe-unlock.js?v=1204x"></script>
 <style>.fs-on .hero,.fs-on .hdr,.fs-on .dock{touch-action:none}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -997,8 +997,8 @@ html,body{background:#fbf8f4}
  <div class="panel" id="panel"></div>
 </div>
 
-<script src="js/afscroll.js?v=1204w"></script>
-<script src="js/sound-unlock.js?v=1204w"></script>
+<script src="js/afscroll.js?v=1204x"></script>
+<script src="js/sound-unlock.js?v=1204x"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -1066,7 +1066,7 @@ const SND=(()=>{
   [[.113,-.6,.46],[.171,.6,.44],[.263,0,.38]].forEach(([dt,pn,fbv])=>{const d=c.createDelay(1);d.delayTime.value=dt;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2100;const fb=c.createGain();fb.gain.value=fbv;rev.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pn;lp.connect(p);p.connect(wet);}else lp.connect(wet);});
   return {m,dry,rev};};
  const out=(c,r,node,send)=>{node.connect(r.dry);if(send){const g=c.createGain();g.gain.value=send;node.connect(g);g.connect(r.rev);}};
- const pad=(c,r,t0,fin)=>{const o=c.createGain();o.gain.setValueAtTime(0,t0);o.gain.linearRampToValueAtTime(.66,t0+fin);
+ const pad=(c,r,t0,fin)=>{const o=c.createGain();o.gain.setValueAtTime(0,t0);o.gain.linearRampToValueAtTime(.2948,t0+fin)/* the music bed: .66 -7 dB (his word 12-05) */;
   const br=c.createGain();const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1250;lp.Q.value=.6;const all=[];
   const lfo=(f,depth,param)=>{const l=c.createOscillator();l.frequency.value=f;const g=c.createGain();g.gain.value=depth;l.connect(g);g.connect(param);all.push(l);};
   lfo(.05,450,lp.frequency);lfo(.1,.12,br.gain);lp.connect(br);br.connect(o);out(c,r,o,.85);
