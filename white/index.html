@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1205zc">
+<meta name="build" content="1205zg">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medicare Hospital Brusubi, The Gambia · Open 24/7 · Emergency, maternity and surgery</title>
@@ -151,6 +151,7 @@ if(c.saveData||/2g/.test(c.effectiveType||''))d.classList.add('still');})();
 -->
 <style>
 picture{display:contents}
+::-webkit-date-and-time-value{text-align:left}
 
 :root{color-scheme:dark;--bg:#120c09;--bg2:#1a120d;--card:#21170f;--card2:#2a1d14;--line:rgba(243,226,208,.13);--ink:#f3ebe3;--mute:#bcab9b;--soft:#e2d4c7;--acc:#ffd0ae;--chip:#ffe2cc;--errc:#ffb39a;--field:#170f0b;--fline:rgba(243,226,208,.2);--cover:#1a120d;--cu:#e3925a;--cu2:#b8622f;--cream:#f4ece4;--ok:#7fd1a8;--day:#f6efe7;--day2:#efe4d7;--r:18px;--ease:cubic-bezier(.2,.7,.1,1);--snap:cubic-bezier(.77,0,.18,1)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -449,7 +450,7 @@ form.card{background:var(--card);border:1px solid var(--line);border-radius:24px
 .row2{display:grid;gap:16px}
 @media(min-width:600px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 label.f,.f{display:grid;gap:7px;font-size:14px;color:var(--soft)}
-input,select,textarea{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--fline);background:var(--field);padding:12px 14px;font-size:16px;outline:none}
+input,select,textarea{min-width:0;width:100%;min-height:50px;border-radius:12px;border:1px solid var(--fline);background:var(--field);padding:12px 14px;font-size:16px;outline:none}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--cu);box-shadow:0 0 0 3px rgba(227,146,90,.2)}
 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23957f6d' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
@@ -464,7 +465,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8)}
 .err{color:var(--errc);font-size:14px}
 .ok{color:var(--soft);font-size:14px}
 .consent{color:var(--mute);font-size:13px;margin-top:-4px}
-@media(min-width:900px){.book{grid-template-columns:.85fr 1.15fr;gap:56px}}
+@media(min-width:900px){.book{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px}}
 
 .prices{display:grid;gap:18px}
 .ptab{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 20px 14px}
@@ -1067,10 +1068,10 @@ html,body{background:#fbf8f4}
  <div class="panel" id="panel"></div>
 </div>
 
-<script src="js/afscroll.js?v=1205zc"></script>
-<script src="js/smart-sound.js?v=1205zc"></script>
-<script src="js/sound-unlock.js?v=1205zc"></script>
-<script src="js/haptics.js?v=1205zc"></script>
+<script src="js/afscroll.js?v=1205zg"></script>
+<script src="js/smart-sound.js?v=1205zg"></script>
+<script src="js/sound-unlock.js?v=1205zg"></script>
+<script src="js/haptics.js?v=1205zg"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -1155,7 +1156,7 @@ const SND=(()=>{
  const KN=new WeakMap();const knock=c=>{let b=KN.get(c);if(!b){const n=Math.round(c.sampleRate*.15);b=c.createBuffer(1,n,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;KN.set(c,b);}return b;};
  /* heartbeat B (his pick 12-05, «every 2 second»): snd/heartbeat.mp3, one lub-dub (S1 at 25 ms, S2 0.30 s later), mid-range presence so phone speakers hear it */
  const HBG=.76;let HBUF=null,HBP=null;
- const hbLoad=()=>HBP||(HBP=new Promise(res=>{try{const x=new XMLHttpRequest();x.open('GET','snd/heartbeat.mp3?v=1205zc');x.responseType='arraybuffer';
+ const hbLoad=()=>HBP||(HBP=new Promise(res=>{try{const x=new XMLHttpRequest();x.open('GET','snd/heartbeat.mp3?v=1205zg');x.responseType='arraybuffer';
   x.onload=()=>{if(!x.response||(x.status&&x.status!==200))return res(null);let dc=null;try{dc=OAC?new OAC(1,1,44100):null;}catch(e){}if(!dc)return res(null);
    const ok=b=>{HBUF=b;res(b);};try{const pr=dc.decodeAudioData(x.response,ok,()=>res(null));if(pr&&pr.catch)pr.catch(()=>res(null));}catch(e){res(null);}};
   x.onerror=()=>res(null);x.send();}catch(e){res(null);}}));
